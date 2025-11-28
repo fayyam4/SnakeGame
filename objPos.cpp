@@ -32,7 +32,7 @@ objPos::objPos(const objPos &source)
 objPos::~objPos()
 {
     delete pos;
-    pos = nullptr;
+    pos = 0;
 }
 
 //Copy assignment operator
@@ -49,7 +49,7 @@ objPos& objPos::operator=(const objPos &source)
 }
 
 //Move constructor, might not need later
-objPos::objPos(objPos &&source) noexcept
+/*objPos::objPos(objPos &&source) noexcept
 {
     pos = source.pos;
     symbol = source.symbol;
@@ -75,7 +75,7 @@ objPos& objPos::operator=(objPos &&source) noexcept
     return *this;
 }
 
-
+*/
 void objPos::setObjPos(objPos o)
 {
     pos->x = o.pos->x;

@@ -1,6 +1,11 @@
 #include <iostream>
 #include "MacUILib.h"
 #include "objPos.h"
+#include "GameMechs.h"
+#include "Player.h"
+
+GameMechs* gm;
+Player* player;
 
 using namespace std;
 
@@ -16,13 +21,12 @@ void LoopDelay(void);
 void CleanUp(void);
 
 
-
 int main(void)
 {
 
     Initialize();
 
-    while(exitFlag == false)  
+    while(!gm->getExitFlagStatus()) 
     {
         GetInput();
         RunLogic();
@@ -40,28 +44,33 @@ void Initialize(void)
     MacUILib_init();
     MacUILib_clearScreen();
 
-    exitFlag = false;
+    gm = new GameMechs(30, 15);
+    player = new Player(gm);
 }
 
 void GetInput(void)
 {
-   
+    if (MacUILib_hasChar())
+    {
+        gm->setInput(MacUILib_getChar());
+    }
 }
 
 void RunLogic(void)
 {
-    
+    player->updatePlayerDir();
+    player->movePlayer();
 }
 
 void DrawScreen(void)
 {
-    MacUILib_clearScreen(); 
-    objPos test1(5, 5, '*');
-    objPos test2(10, 3, '@');
-    objPos test3(15, 10, '$');
+    MacUILib_clearScreen();
 
-    int width = 30;
-    int height = 15;
+    int width = gm->getBoardSizeX();
+    int height = gm->getBoardSizeY();
+
+    objPos p;
+    player->getPlayerPos(p);
 
     //Top border
     for (int x = 0; x < width; x++)
@@ -75,12 +84,8 @@ void DrawScreen(void)
 
         for (int x = 1; x < width - 1; x++)
         {
-            if (x == test1.getObjPos().pos->x && y == test1.getObjPos().pos->y)
-                MacUILib_printf("%c", test1.getSymbol());
-            else if (x == test2.getObjPos().pos->x && y == test2.getObjPos().pos->y)
-                MacUILib_printf("%c", test2.getSymbol());
-            else if (x == test3.getObjPos().pos->x && y == test3.getObjPos().pos->y)
-                MacUILib_printf("%c", test3.getSymbol());
+            if (x == p.pos->x && y == p.pos->y)
+                MacUILib_printf("%c", p.getSymbol());
             else
                 MacUILib_printf(" ");
         }
@@ -102,7 +107,21 @@ void LoopDelay(void)
 
 void CleanUp(void)
 {
-    MacUILib_clearScreen();    
+    MacUILib_clearScreen();
+
+    if (gm->getLoseFlagStatus())
+    {
+        MacUILib_printf("GAME OVER! You collided with yourself.\n");
+    }
+    else
+    {
+        MacUILib_printf("Game exited safely.\n");
+    }
+
+    MacUILib_printf("Final Score: %d\n", gm->getScore());
+
+    delete player;
+    delete gm;
 
     MacUILib_uninit();
 }

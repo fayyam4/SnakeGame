@@ -23,8 +23,8 @@ class objPos
         ~objPos();
         objPos& operator=(const objPos &source);
 
-        objPos(objPos &&source) noexcept;
-        objPos& operator=(objPos &&source) noexcept;
+        //objPos(objPos &&source) noexcept;
+        //objPos& operator=(objPos &&source) noexcept;
 
 
         void setObjPos(objPos o);        
