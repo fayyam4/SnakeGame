@@ -19,7 +19,61 @@ objPos::objPos(int xPos, int yPos, char sym)
 // Respect the rule of six / minimum four
 // [TODO] Implement the missing special member functions to meet the minimum four rule
 
+//Copy constructor
+objPos::objPos(const objPos &source)
+{
+    pos = new Pos;
+    pos->x = source.pos->x;
+    pos->y = source.pos->y;
+    symbol = source.symbol;
+}
 
+//Destructor
+objPos::~objPos()
+{
+    delete pos;
+    pos = nullptr;
+}
+
+//Copy assignment operator
+objPos& objPos::operator=(const objPos &source)
+{
+    if (this == &source)
+        return *this;
+
+    pos->x = source.pos->x;
+    pos->y = source.pos->y;
+    symbol = source.symbol;
+
+    return *this;
+}
+
+//Move constructor, might not need later
+objPos::objPos(objPos &&source) noexcept
+{
+    pos = source.pos;
+    symbol = source.symbol;
+
+    source.pos = nullptr;
+    source.symbol = 0;
+}
+
+//Move assignment operator
+objPos& objPos::operator=(objPos &&source) noexcept
+{
+    if (this == &source)
+        return *this;
+
+    delete pos;
+
+    pos = source.pos;
+    symbol = source.symbol;
+
+    source.pos = nullptr;
+    source.symbol = 0;
+
+    return *this;
+}
 
 
 void objPos::setObjPos(objPos o)
