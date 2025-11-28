@@ -8,6 +8,8 @@ GameMechs::GameMechs()
     score = 0;
     boardSizeX = 30;
     boardSizeY = 15;
+
+    foodPos.setObjPos(0, 0, 'o');
 }
 
 GameMechs::GameMechs(int boardX, int boardY)
@@ -18,6 +20,9 @@ GameMechs::GameMechs(int boardX, int boardY)
     score = 0;
     boardSizeX = boardX;
     boardSizeY = boardY;
+
+    foodPos.setObjPos(0, 0, 'o');
+
 }
 
 // do you need a destructor?
@@ -80,6 +85,29 @@ void GameMechs::clearInput()
 }
 
 // More methods should be added here
+
+void GameMechs::generateFood(objPos blockOff)
+{
+    int xRange = boardSizeX - 2;
+    int yRange = boardSizeY - 2;
+
+    int newX, newY;
+
+    do
+    {
+        newX = (rand() % xRange) + 1;
+        newY = (rand() % yRange) + 1;
+    }
+    while (newX == blockOff.pos->x && newY == blockOff.pos->y); 
+
+    foodPos.setObjPos(newX, newY, 'o');
+
+}
+
+objPos GameMechs::getFoodPos() const
+    {
+        return foodPos;
+    }
 
 GameMechs::~GameMechs()
 {

@@ -46,6 +46,10 @@ void Initialize(void)
 
     gm = new GameMechs(30, 15);
     player = new Player(gm);
+
+    objPos dummy;
+    player->getPlayerPos(dummy);
+    gm->generateFood(dummy);
 }
 
 void GetInput(void)
@@ -84,8 +88,12 @@ void DrawScreen(void)
 
         for (int x = 1; x < width - 1; x++)
         {
+            objPos f = gm->getFoodPos();  // NEW
+
             if (x == p.pos->x && y == p.pos->y)
                 MacUILib_printf("%c", p.getSymbol());
+            else if (x == f.pos->x && y == f.pos->y)   // Draw food
+                MacUILib_printf("%c", f.getSymbol());
             else
                 MacUILib_printf(" ");
         }

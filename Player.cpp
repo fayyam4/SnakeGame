@@ -60,6 +60,15 @@ void Player::updatePlayerDir()
             mainGameMechsRef->incrementScore();
             break;
 
+        case 'f':
+        case 'F':
+        {
+            objPos head;
+            getPlayerPos(head);
+            mainGameMechsRef->generateFood(head);
+            break;
+        }
+
         case 'l':
         case 'L':
             mainGameMechsRef->setLoseFlag();
