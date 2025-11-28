@@ -1,5 +1,5 @@
 CC=g++
-CFLAGS=-I. -g
+CFLAGS=-std=c++11 -I. -g
 OBJ = GameMechs.o objPos.o objPosArrayList.o MacUILib.o Player.o Project.o 
 DEPS = *.h
 EXEC = Project

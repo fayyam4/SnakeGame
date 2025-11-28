@@ -6,22 +6,28 @@ Player::Player(GameMechs* thisGMRef)
     mainGameMechsRef = thisGMRef;
     myDir = STOP;
 
-    playerPos.setObjPos(
+    playerPosList = new objPosArrayList();
+
+    objPos head(
         mainGameMechsRef->getBoardSizeX() / 2,
         mainGameMechsRef->getBoardSizeY() / 2,
         '*'
     );
+
+    playerPosList->insertHead(head);
 }
 
 
 Player::~Player()
 {
-    // delete any heap members here
+    delete playerPosList;
+    playerPosList = nullptr;
+
 }
 
-void Player::getPlayerPos(objPos &returnPos) const
+objPosArrayList* Player::getPlayerPos() const
 {
-    returnPos = playerPos;
+    return playerPosList;
 }
 
 void Player::updatePlayerDir()
@@ -30,61 +36,41 @@ void Player::updatePlayerDir()
 
     switch (input)
     {
-        case 'w':
-        case 'W':
+        case 'w': case 'W':
             if (myDir != DOWN) myDir = UP;
             break;
 
-        case 's':
-        case 'S':
+        case 's': case 'S':
             if (myDir != UP) myDir = DOWN;
             break;
 
-        case 'a':
-        case 'A':
+        case 'a': case 'A':
             if (myDir != RIGHT) myDir = LEFT;
             break;
 
-        case 'd':
-        case 'D':
+        case 'd': case 'D':
             if (myDir != LEFT) myDir = RIGHT;
             break;
 
-        case 'q':
-        case 'Q':
+        case 'q': case 'Q':
             mainGameMechsRef->setExitTrue();
             break;
-        
-        case 'p':  
-        case 'P':
-            mainGameMechsRef->incrementScore();
-            break;
+    }
 
-        case 'f':
-        case 'F':
-        {
-            objPos head;
-            getPlayerPos(head);
-            mainGameMechsRef->generateFood(head);
-            break;
-        }
-
-        case 'l':
-        case 'L':
-            mainGameMechsRef->setLoseFlag();
-            mainGameMechsRef->setExitTrue();
-            break;
-            }
-
-   //clear after processing
-    mainGameMechsRef->clearInput();       
+    mainGameMechsRef->clearInput();     
 }
 
 void Player::movePlayer()
 {
-    int x = playerPos.pos->x;
-    int y = playerPos.pos->y;
 
+    if (myDir == STOP)
+        return;
+
+    objPos head = playerPosList->getHeadElement();
+
+    int x = head.pos->x;
+    int y = head.pos->y;
+    
     switch (myDir)
     {
         case UP:    y--; break;
@@ -100,7 +86,35 @@ void Player::movePlayer()
     if (y <= 0) y = mainGameMechsRef->getBoardSizeY() - 2;
     if (y >= mainGameMechsRef->getBoardSizeY() - 1) y = 1;
 
-    playerPos.setObjPos(x, y, '*');
+    objPos newHead(x, y, '*');
+
+    for (int i = 0; i < playerPosList->getSize(); i++)
+    {
+        if (playerPosList->getElement(i).isPosEqual(&newHead))
+        {
+            mainGameMechsRef->setLoseFlag();
+            mainGameMechsRef->setExitTrue();
+            return;
+        }
+    }
+
+    objPos food = mainGameMechsRef->getFoodPos();
+
+    if (newHead.isPosEqual(&food))
+    {
+        // Add head, DO NOT remove tail
+        playerPosList->insertHead(newHead);
+        mainGameMechsRef->incrementScore();
+
+        // Generate new food that does not overlap snake
+        mainGameMechsRef->generateFood(playerPosList);
+    }
+    else
+    {
+        // Normal movement
+        playerPosList->insertHead(newHead);
+        playerPosList->removeTail();
+    }
 }
 
 // More methods to be added

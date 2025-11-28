@@ -44,7 +44,7 @@ class GameMechs
         void incrementScore();
         
         // More methods should be added here
-        void generateFood(objPos blockOff);  
+        void generateFood(objPosArrayList* snakeBody);
         objPos getFoodPos() const;
 };
 

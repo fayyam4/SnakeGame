@@ -15,23 +15,24 @@ class Player
 
     
     public:
-        enum Dir {UP, DOWN, LEFT, RIGHT, STOP};  // This is the direction state
+
+        enum Dir { STOP, UP, DOWN, LEFT, RIGHT };
 
         Player(GameMechs* thisGMRef);
         ~Player();
 
-        void getPlayerPos(objPos &returnPos) const; // Upgrade this in iteration 3.       
         void updatePlayerDir();
         void movePlayer();
+
+        objPosArrayList* getPlayerPos() const;
 
         // More methods to be added here
 
     private:
-        objPos playerPos; // Upgrade this in iteration 3.       
-        enum Dir myDir;
-
-        // Need a reference to the Main Game Mechanisms
         GameMechs* mainGameMechsRef;
+        objPosArrayList* playerPosList;         
+
+        Dir myDir;
 };
 
 #endif

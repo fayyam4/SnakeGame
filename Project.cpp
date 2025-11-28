@@ -47,9 +47,7 @@ void Initialize(void)
     gm = new GameMechs(30, 15);
     player = new Player(gm);
 
-    objPos dummy;
-    player->getPlayerPos(dummy);
-    gm->generateFood(dummy);
+    gm->generateFood(player->getPlayerPos());
 }
 
 void GetInput(void)
@@ -73,8 +71,8 @@ void DrawScreen(void)
     int width = gm->getBoardSizeX();
     int height = gm->getBoardSizeY();
 
-    objPos p;
-    player->getPlayerPos(p);
+    objPosArrayList* snake = player->getPlayerPos();
+    objPos food = gm->getFoodPos();
 
     //Top border
     for (int x = 0; x < width; x++)
@@ -88,14 +86,27 @@ void DrawScreen(void)
 
         for (int x = 1; x < width - 1; x++)
         {
-            objPos f = gm->getFoodPos();  // NEW
+            bool printed = false;
 
-            if (x == p.pos->x && y == p.pos->y)
-                MacUILib_printf("%c", p.getSymbol());
-            else if (x == f.pos->x && y == f.pos->y)   // Draw food
-                MacUILib_printf("%c", f.getSymbol());
-            else
-                MacUILib_printf(" ");
+            // Draw snake body
+            for (int i = 0; i < snake->getSize(); i++)
+            {
+                objPos part = snake->getElement(i);
+                if (part.pos->x == x && part.pos->y == y)
+                {
+                    MacUILib_printf("%c", part.getSymbol());
+                    printed = true;
+                    break;
+                }
+            }
+
+            if (!printed)
+            {
+                if (x == food.pos->x && y == food.pos->y)
+                    MacUILib_printf("%c", food.getSymbol());
+                else
+                    MacUILib_printf(" ");
+            }
         }
 
         MacUILib_printf("#\n");
@@ -103,8 +114,10 @@ void DrawScreen(void)
 
     //Bottom border
     for (int x = 0; x < width; x++)
-        MacUILib_printf("#");
-    MacUILib_printf("\n");   
+            MacUILib_printf("#");
+    MacUILib_printf("\n");
+
+    MacUILib_printf("Score: %d\n", gm->getScore());
 }
 
 void LoopDelay(void)
