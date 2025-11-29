@@ -2,14 +2,14 @@
 
 objPosArrayList::objPosArrayList()
 {
-    sizeArray = 200;
-    sizeList = 0;
-    aList = new objPos[sizeArray];
+    sizeArray = 200; //Max  capacity
+    sizeList = 0; //Empty for now
+    aList = new objPos[sizeArray]; //Allocating storage
 }
 
 objPosArrayList::~objPosArrayList()
 {
-    delete[] aList;
+    delete[] aList; //Clean dynamic array
     aList = nullptr;
 }
 
@@ -55,7 +55,7 @@ void objPosArrayList::removeHead()
     sizeList--;
 }
 
-// Remove tail
+// Remove tail from end
 void objPosArrayList::removeTail()
 {
     if (sizeList == 0) return;

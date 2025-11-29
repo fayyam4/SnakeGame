@@ -44,10 +44,10 @@ void Initialize(void)
     MacUILib_init();
     MacUILib_clearScreen();
 
-    gm = new GameMechs(30, 15);
-    player = new Player(gm);
+    gm = new GameMechs(30, 15); //Create game controller
+    player = new Player(gm); //Create player snake
 
-    gm->generateFood(player->getPlayerPos());
+    gm->generateFood(player->getPlayerPos()); //Place first food
 }
 
 void GetInput(void)
@@ -72,7 +72,7 @@ void DrawScreen(void)
     int height = gm->getBoardSizeY();
 
     objPosArrayList* snake = player->getPlayerPos();
-    objPos food = gm->getFoodPos();
+    objPos food = gm->getFoodPos(); //Draw food on board
 
     //Top border
     for (int x = 0; x < width; x++)

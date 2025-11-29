@@ -72,7 +72,7 @@ objPos& objPos::operator=(objPos &&source) noexcept
     source.pos = nullptr;
     source.symbol = 0;
 
-    return *this;
+    return *this; DID NOT END UP NEEDING!
 }
 
 */

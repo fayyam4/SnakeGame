@@ -21,7 +21,7 @@ class GameMechs
         int boardSizeY;
 
         objPos food;
-        objPos foodPos;
+        objPos foodPos; //Stores food position and symbol
 
     public:
         GameMechs();
@@ -44,8 +44,8 @@ class GameMechs
         void incrementScore();
         
         // More methods should be added here
-        void generateFood(objPosArrayList* snakeBody);
-        objPos getFoodPos() const;
+        void generateFood(objPosArrayList* snakeBody); //Makes new food not on snake body
+        objPos getFoodPos() const; //Returns current food position
 };
 
 #endif
